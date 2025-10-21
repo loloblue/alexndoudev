@@ -1,0 +1,22 @@
+version: "3.9"
+services:
+  api:
+    build: ./backend
+    container_name: yungvra-api
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/yungvra
+      - CORS_ORIGINS=*
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongo
+  mongo:
+    image: mongo:7
+    container_name: mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"
+volumes:
+  mongo_data:
